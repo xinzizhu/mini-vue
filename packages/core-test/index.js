@@ -1,4 +1,4 @@
-import { ref, effectWatch, reactive } from '../core/index.js'
+import { ref, effectWatch, reactive } from 'core'
 
 // let a = ref(10);
 

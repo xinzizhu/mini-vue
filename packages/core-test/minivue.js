@@ -1,4 +1,4 @@
-import { effectWatch, reactive } from '../core/index.js'
+import { effectWatch, reactive } from 'core'
 const App = {
     render(context){
         effectWatch(()=>{
