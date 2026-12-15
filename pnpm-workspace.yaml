@@ -1,0 +1,6 @@
+packages:
+  - packages/*
+  - packages/GUIDE-mini-vue/*
+allowBuilds:
+  '@parcel/watcher': true
+  unrs-resolver: true

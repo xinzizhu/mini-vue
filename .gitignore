@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+packages/learn-jest/coverage/
+*.log

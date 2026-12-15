@@ -1,0 +1,59 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`createComplexObject property matchers with snapshots 1`] = `
+{
+  "fixedValue": "always the same",
+  "id": Any<Number>,
+  "name": "Dynamic Object",
+  "timestamp": Any<Date>,
+}
+`;
+
+exports[`createComplexObject should generate a consistent object structure 1`] = `
+{
+  "createdAt": 2025-01-15T10:00:00.000Z,
+  "featureList": [
+    "featureA",
+    "featureB",
+    "featureC",
+  ],
+  "metadata": {
+    "stable": true,
+    "tags": [
+      "utility",
+      "formatter",
+    ],
+  },
+  "packageName": "my-lib",
+  "versionDetails": {
+    "full": "1.2.3",
+    "major": 1,
+    "minor": 2,
+    "patch": 3,
+  },
+}
+`;
+
+exports[`createComplexObject should handle different versions and features 1`] = `
+{
+  "createdAt": 2025-01-15T10:00:00.000Z,
+  "featureList": [
+    "core",
+    "extended",
+  ],
+  "metadata": {
+    "stable": false,
+    "tags": [
+      "utility",
+      "formatter",
+    ],
+  },
+  "packageName": "another-lib",
+  "versionDetails": {
+    "full": "2.0.0-beta.1",
+    "major": 2,
+    "minor": 0,
+    "patch": 0,
+  },
+}
+`;
