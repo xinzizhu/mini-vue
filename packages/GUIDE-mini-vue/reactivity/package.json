@@ -2,9 +2,10 @@
   "name": "@guide-mini-vue/reactivity",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "index.ts",
   "scripts": {
-    "test": "vitest --watch",
+    "test": "vitest",
+    "test:watch": "vitest --watch",
     "type-check": "tsc --noEmit",
     "build:types": "tsc"
   },
@@ -12,7 +13,7 @@
   "author": "",
   "license": "ISC",
   "type": "module",
-  "devDependencies": {
-    "vitest": "^5.1.2"
+  "dependencies": {
+    "@guide-mini-vue/shared": "workspace:*"
   }
 }

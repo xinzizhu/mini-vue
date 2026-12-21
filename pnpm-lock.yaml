@@ -179,14 +179,19 @@ importers:
       vitepress:
         specifier: 2.0.0-alpha.20
         version: 2.0.0-alpha.20(@types/node@26.6.4)(axios@1.20.0(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1))(postcss@8.5.31)(typescript@7.0.2)
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.4)(jsdom@30.1.3)(vite@8.3.4(@types/node@26.6.4))
 
   packages/GUIDE-mini-vue/core: {}
 
   packages/GUIDE-mini-vue/reactivity:
-    devDependencies:
-      vitest:
-        specifier: ^5.1.2
-        version: 5.1.2(@types/node@26.6.4)(jsdom@30.1.3)(vite@8.3.4(@types/node@26.6.4))
+    dependencies:
+      '@guide-mini-vue/shared':
+        specifier: workspace:*
+        version: link:../shared
+
+  packages/GUIDE-mini-vue/shared: {}
 
   packages/core: {}
 
