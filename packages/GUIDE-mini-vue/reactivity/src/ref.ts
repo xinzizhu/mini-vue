@@ -1,12 +1,12 @@
 import { hasChanged, isObject } from "@guide-mini-vue/shared"
-import { trackEffect, Effect, triggerEffect, isTracking } from "./effect"
+import { trackEffect, ReactiveEffect, triggerEffect, isTracking } from "./effect"
 import { reactive } from "./reactive"
 import { SurpassObject } from "./type"
 
 class RefImpl {
     private _value
     private _rawValue
-    dep = new Set<Effect>
+    dep = new Set<ReactiveEffect>
     __v_isRef:boolean = true
 
     constructor(value: any) {

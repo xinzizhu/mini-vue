@@ -1,6 +1,6 @@
 import { extend } from '@guide-mini-vue/shared'
 
-let activeEffect: Effect
+let activeEffect: ReactiveEffect
 let shouldTrick: boolean = false
 const targetMap = new Map()
 
@@ -13,11 +13,11 @@ interface EffectOption extends Object {
     onStop?: () => any
 }
 
-export class Effect {
+export class ReactiveEffect {
     private _fn: () => any
     private _active: boolean = true
     scheduler: (() => any) | undefined
-    deps: Set<Effect>[] = []
+    deps: Set<ReactiveEffect>[] = []
     onStop?: () => any
 
     constructor(fn: () => any, scheduler?: () => void) {
@@ -41,7 +41,7 @@ export class Effect {
     }
 }
 
-function clearEffectDeps(effect: Effect) {
+function clearEffectDeps(effect: ReactiveEffect) {
     effect.deps.forEach((dep) => {
         dep.delete(effect)
     })
@@ -61,13 +61,13 @@ export function track<T extends object>(target: T, key: keyof T) {
     }
     let dep = depsMap.get(key)
     if (!dep) {
-        dep = new Set<Effect>()
+        dep = new Set<ReactiveEffect>()
         depsMap.set(key, dep)
     }
     trackEffect(dep)
 }
 
-export function trackEffect(dep: Set<Effect>) {
+export function trackEffect(dep: Set<ReactiveEffect>) {
     if (dep.has(activeEffect)) return
     dep.add(activeEffect)
     activeEffect.deps.push(dep)
@@ -81,7 +81,7 @@ export function trigger<T extends object>(target: T, key: keyof T) {
     }
 }
 
-export function triggerEffect(deps: Set<Effect>) {
+export function triggerEffect(deps: Set<ReactiveEffect>) {
     for (const effect of deps) {
         if (effect.scheduler) {
             effect.scheduler()
@@ -94,7 +94,7 @@ export function triggerEffect(deps: Set<Effect>) {
 
 export function effect(fn: () => any, options: EffectOption = {}): Runner {
     const scheduler = options.scheduler
-    const effect = new Effect(fn, scheduler)
+    const effect = new ReactiveEffect(fn, scheduler)
     extend(effect, options)
     effect.run()
     const runner: Runner = effect.run.bind(effect)
