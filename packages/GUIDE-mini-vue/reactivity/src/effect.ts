@@ -1,22 +1,39 @@
 import { extend } from '@guide-mini-vue/shared'
 
-class ReactiveEffect{
-    private _fn:() => any
-    private _active:boolean = true
-    scheduler: (()=>any) | undefined
-    deps: Set<ReactiveEffect>[] = []
-    onStop?: ()=> any
+let activeEffect: Effect
+let shouldTrick: boolean = false
+const targetMap = new Map()
 
-    constructor(fn: () => any, scheduler?:()=> void){
+interface Runner {
+    (): any,
+    effect?: any
+}
+interface EffectOption extends Object {
+    scheduler?: () => any
+    onStop?: () => any
+}
+
+export class Effect {
+    private _fn: () => any
+    private _active: boolean = true
+    scheduler: (() => any) | undefined
+    deps: Set<Effect>[] = []
+    onStop?: () => any
+
+    constructor(fn: () => any, scheduler?: () => void) {
         this._fn = fn
         this.scheduler = scheduler
     }
-    run(){
-        activeEffect = this
-        return this._fn()
+    run() {
+        if (!this._active) return this._fn()
+            ;; activeEffect = this
+        shouldTrick = true
+        const result = this._fn()
+        shouldTrick = false
+        return result
     }
-    stop(){
-        if(this._active){
+    stop() {
+        if (this._active) {
             this._active = false
             this.onStop?.()
             clearEffectDeps(this)
@@ -24,67 +41,67 @@ class ReactiveEffect{
     }
 }
 
-function clearEffectDeps(effect:ReactiveEffect){
-    effect.deps.forEach((dep)=>{
+function clearEffectDeps(effect: Effect) {
+    effect.deps.forEach((dep) => {
         dep.delete(effect)
     })
+    effect.deps.length = 0
 }
 
-interface Runner{
-    (): any,
-    effect?: any
+export function isTracking() {
+    return shouldTrick && activeEffect !== undefined
 }
 
-const targetMap = new Map()
-export function track<T extends object>(target: T, key: keyof T){
+export function track<T extends object>(target: T, key: keyof T) {
+    if (!isTracking()) return
     let depsMap = targetMap.get(target)
-    if(!depsMap){
+    if (!depsMap) {
         depsMap = new Map()
         targetMap.set(target, depsMap)
     }
     let dep = depsMap.get(key)
-    if(!dep){
-        dep = new Set<ReactiveEffect>()
+    if (!dep) {
+        dep = new Set<Effect>()
         depsMap.set(key, dep)
     }
-    if(activeEffect){
-        dep.add(activeEffect)
-        activeEffect.deps.push(dep)
+    trackEffect(dep)
+}
+
+export function trackEffect(dep: Set<Effect>) {
+    if (dep.has(activeEffect)) return
+    dep.add(activeEffect)
+    activeEffect.deps.push(dep)
+}
+
+export function trigger<T extends object>(target: T, key: keyof T) {
+    const depsMap = targetMap.get(target)
+    const deps = depsMap.get(key)
+    if (deps) {
+        triggerEffect(deps)
     }
 }
 
-let activeEffect:ReactiveEffect
-
-export function trigger<T extends object>(target: T, key: keyof T){
-    const depsMap = targetMap.get(target)
-    const deps = depsMap.get(key)
-    if(deps){
-        for(const effect of deps){
-            if(effect.scheduler){
-                effect.scheduler()
-            }
-            else{
-                effect.run()
-            }
+export function triggerEffect(deps: Set<Effect>) {
+    for (const effect of deps) {
+        if (effect.scheduler) {
+            effect.scheduler()
+        }
+        else {
+            effect.run()
         }
     }
 }
 
-interface EffectOption extends Object{
-    scheduler?:()=> any
-    onStop?:()=> any
-}
-
-export function effect(fn: ()=> any, options:EffectOption = {}):Runner{
+export function effect(fn: () => any, options: EffectOption = {}): Runner {
     const scheduler = options.scheduler
-    const _effect = new ReactiveEffect(fn, scheduler)
-    extend(_effect,options)
-    _effect.run()
-    const runner:Runner =  _effect.run.bind(_effect)
-    runner.effect = _effect
+    const effect = new Effect(fn, scheduler)
+    extend(effect, options)
+    effect.run()
+    const runner: Runner = effect.run.bind(effect)
+    runner.effect = effect
     return runner
 }
 
-export function stop(runner:Runner){
+export function stop(runner: Runner) {
     runner.effect.stop()
 }
