@@ -1,0 +1,1 @@
+export {createApp, h} from '@guide-mini-vue/runtime-core'

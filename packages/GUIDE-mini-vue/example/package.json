@@ -4,10 +4,16 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "module"
+  "type": "module",
+  "dependencies": {
+    "@guide-mini-vue/runtime-core": "workspace:*"
+  },
+  "devDependencies": {
+    "vite": "^8.4.6"
+  }
 }

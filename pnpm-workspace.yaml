@@ -3,4 +3,5 @@ packages:
   - packages/GUIDE-mini-vue/*
 allowBuilds:
   '@parcel/watcher': true
+  esbuild: false
   unrs-resolver: true

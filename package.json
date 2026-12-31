@@ -24,7 +24,7 @@
   "type": "module",
   "devDependencies": {
     "cross-env": "^10.1.0",
-    "typescript": "^7.0.2",
+    "typescript": "^5.8.3",
     "vitepress": "2.0.0-alpha.20",
     "vitest": "5.1.2"
   },

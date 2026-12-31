@@ -1,0 +1,22 @@
+{
+  "name": "@guide-mini-vue/export-mini-vue",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "build": "rollup -c"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@guide-mini-vue/runtime-core": "workspace:*",
+    "@rollup/plugin-node-resolve": "^16.1.0",
+    "@rollup/plugin-typescript": "^12.4.0"
+  },
+  "devDependencies": {
+    "rollup": "^5.2.1",
+    "rollup-plugin-esbuild": "^6.2.1"
+  }
+}

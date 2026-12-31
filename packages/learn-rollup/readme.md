@@ -47,6 +47,17 @@ export default {
 };
 ```
 
+3. `esbuild`
+介绍
+
+```js
+import esbuild from "rollup-plugin-esbuild"
+
+export default {
+  plugins: [esbuild()],
+};
+```
+
 ### 处理css资源
 
 #### 解决打包引入问题

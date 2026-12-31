@@ -1,0 +1,1 @@
+用于使用rollup导出mini-vue
